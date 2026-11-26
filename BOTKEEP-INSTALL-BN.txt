@@ -1,0 +1,25 @@
+atonai_mcp v2.1.0-atonai | BotKeep Quick Install
+
+1) ZIP Extract করুন।
+2) BotKeep server-এর CPU architecture অনুযায়ী binary ব্যবহার করুন:
+   - x86_64 / amd64: ZIP-এর atonai_mcp binary
+   - ARM64 / aarch64: GitHub Actions-এর atonai_mcp-linux-arm64 artifact build করে নিন
+3) যে binary ব্যবহার করবেন তার নাম atonai_mcp রাখুন, অথবা ATONAI_BINARY environment variable-এ তার path দিন।
+4) Startup command: sh start.sh
+5) PORT-এ BotKeep panel যে port দিয়েছে সেটি দিন।
+6) MCP_ACCESS_TOKEN-এ শক্তিশালী গোপন token দিন। Provider Import এই token ছাড়া বন্ধ থাকবে।
+7) PROVIDERS_CONFIG_PATH না দিলে ./data/providers.json-এ provider config থাকবে। ./data অবশ্যই persistent storage-এ রাখবেন।
+8) MCP endpoint: https://YOUR-SERVER/mcp
+   Health endpoint: https://YOUR-SERVER/health
+
+Provider Import:
+- MCP client-এ Authorization: Bearer YOUR_MCP_ACCESS_TOKEN পাঠান।
+- ai_provider_import tool-এ সম্পূর্ণ বৈধ clozed-providers JSON-এর string দিন।
+- এটি Replace Mode: নতুন তালিকা সম্পূর্ণ পুরোনো তালিকা প্রতিস্থাপন করবে।
+- JSON invalid হলে পুরোনো config অক্ষত থাকবে।
+- providers.example.json কেবল ৪টি জানা Base URL-সহ key-free starter। এটি আপনার সম্পূর্ণ Provider Export নয়।
+
+সতর্কতা:
+- API key JSON-এ plaintext থাকে। Server-side providers.json ফাইল 0600 permission-এ রাখা হয়, কিন্তু disk encryption নয়। BotKeep-এ অন্য user/process access সীমিত রাখুন এবং নিরাপদ backup রাখুন।
+- ai_provider_test provider-এর /models endpoint-এ request করে, এতে quota খরচ হতে পারে।
+- এই release-এ Provider Import/List/Status/Test আছে; সম্পূর্ণ AI task routing, free/paid যাচাই, automatic quota-based key rotation এখনও নেই।

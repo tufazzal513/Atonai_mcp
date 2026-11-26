@@ -1,0 +1,24 @@
+ATONAI_MCP: BotKeep GLIBC FIX
+============================
+
+আপনার আগের Binary-টি Ubuntu 24.04/newer GLIBC দিয়ে তৈরি হয়েছিল। BotKeep-এর
+Linux image-এ GLIBC_2.38 নেই, তাই সেটি চালু হচ্ছিল না। এই ZIP-এ সেই পুরোনো
+Binary রাখা হয়নি। GitHub Actions দিয়ে Ubuntu 22.04 (GLIBC 2.35) ব্যবহার করে
+নতুন amd64 Binary তৈরি করতে হবে।
+
+ফোন থেকে Build করার ধাপ:
+1. এই ZIP-এর ফাইলগুলো আপনার GitHub repository-র root-এ upload/replace করুন।
+2. GitHub repository খুলে Actions tab-এ যান।
+3. “Build atonai_mcp (BotKeep compatible)” workflow নির্বাচন করুন।
+4. “Run workflow” চাপুন এবং branch main নির্বাচন করে Run workflow দিন।
+5. Workflow সবুজ হলে নিচের Artifacts থেকে atonai_mcp-botkeep-amd64.zip ডাউনলোড করুন।
+6. ZIP extract করে ভেতরের atonai_mcp ফাইলটি BotKeep-এর server files-এ upload করে
+   পুরোনো atonai_mcp-এর জায়গায় replace করুন।
+7. BotKeep startup command-এ binary নাম atonai_mcp থাকলে সেটি পরিবর্তন করতে হবে না।
+
+গুরুত্বপূর্ণ:
+- এই source ZIP নিজে থেকে নতুন Binary তৈরি করে না; GitHub Actions workflow চালাতে হবে।
+- Build workflow Ubuntu 22.04 ব্যবহার করে এবং GLIBC 2.36 বা তার বেশি dependency
+  থাকলে artifact publish বন্ধ করে দেয়।
+- এই workflow বর্তমানে amd64/x86_64-এর জন্য, কারণ আপনার BotKeep log-এ x86_64 দেখা গেছে।
+- BotKeep-এ persistent storage mount/path ঠিকমতো configure রাখুন।

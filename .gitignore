@@ -1,0 +1,6 @@
+.env
+atonai_mcp
+atonai_mcp-linux-*
+workspace/*
+data/*
+*.log

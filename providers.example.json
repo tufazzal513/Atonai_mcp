@@ -1,0 +1,22 @@
+{
+  "format": "clozed-providers",
+  "version": 1,
+  "active": "custom-open-rutuer",
+  "custom": [
+    {"id":"custom-wusrouter-com","name":"wusrouter.com","kind":"openai","api":"https://wusrouter.com/v1","models":[]},
+    {"id":"custom-token-horbor","name":"token harbor","kind":"openai","api":"https://tokenharbor.ai/v1","models":[]},
+    {"id":"custom-apiqik","name":"APIQIK","kind":"openai","api":"https://api.apiqik.com/v1","models":[]},
+    {"id":"custom-open-rutuer","name":"OPEN ROUTER","kind":"openai","api":"https://openrouter.ai/api/v1","models":[]}
+  ],
+  "keys": {},
+  "enabled": {
+    "custom-wusrouter-com": true,
+    "custom-token-horbor": true,
+    "custom-apiqik": true,
+    "custom-open-rutuer": true
+  },
+  "fetched": {},
+  "allKeys": {},
+  "chain": [],
+  "autoSwitch": true
+}
